@@ -1,0 +1,35 @@
+========================================================================
+BEFORE (0x80000000 hex literal)
+========================================================================
+exit code: 0
+--- stdout ---
+PROBE previous-execution-state=0x00000000
+--- stderr ---
+Cannot convert argument "flags", with value: "-2147483647", for "SetThreadExecutionState" to type "System.UInt32": 
+"Cannot convert value "-2147483647" to type "System.UInt32". Error: "Value was either too large or too small for a 
+UInt32.""
+At line:11 char:1
++ [SleepBlock]::SetThreadExecutionState($ES_CONTINUOUS -bor $ES_SYSTEM_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodException
+    + FullyQualifiedErrorId : MethodArgumentConversionInvalidCastArgument
+ 
+Cannot convert argument "flags", with value: "-2147483648", for "SetThreadExecutionState" to type "System.UInt32": 
+"Cannot convert value "-2147483648" to type "System.UInt32". Error: "Value was either too large or too small for a 
+UInt32.""
+At line:12 char:1
++ $prev = [SleepBlock]::SetThreadExecutionState($ES_CONTINUOUS);
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodException
+    + FullyQualifiedErrorId : MethodArgumentConversionInvalidCastArgument
+
+========================================================================
+AFTER  ([uint32] decimal literals)
+========================================================================
+exit code: 0
+--- stdout ---
+gnhf-sleep-ready
+PROBE previous-execution-state=0x80000001
+--- stderr ---
+(empty)
+

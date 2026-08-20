@@ -1,0 +1,24 @@
+Regression check: src/core/sleep.windows.test.ts (runs the real Windows PowerShell helper)
+
+--- WITH THE PRE-FIX FLAG LITERALS (src/core/sleep.ts temporarily reverted to
+    "$ES_CONTINUOUS = 0x80000000;" / "$ES_SYSTEM_REQUIRED = 0x00000001;") ---
+
+ FAIL  Windows sleep prevention helper > applies SetThreadExecutionState and reports ready without an error
+ AssertionError: expected 'Cannot convert argument "flags", with…' to be ''
+ + Cannot convert argument "flags", with value: "-2147483647", for "SetThreadExecutionState"
+   to type "System.UInt32": "Cannot convert value "-2147483647" to type "System.UInt32".
+   Error: "Value was either too large or too small for a UInt32.""
+
+ FAIL  Windows sleep prevention helper > confirms the real helper is holding the execution state
+ AssertionError: expected false to be true
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+
+--- WITH THE FIX IN PLACE (working tree restored to 8ce5512) ---
+
+ ✓ Windows sleep prevention helper > applies SetThreadExecutionState and reports ready without an error 513ms
+ ✓ Windows sleep prevention helper > confirms the real helper is holding the execution state 499ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)

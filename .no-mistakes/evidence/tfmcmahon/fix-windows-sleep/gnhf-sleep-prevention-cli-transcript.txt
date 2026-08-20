@@ -1,0 +1,96 @@
+command: gnhf "ship it" --agent opencode --max-iterations 12 --prevent-sleep on
+
+==============================================================================
+SCENARIO 1  normal Windows run - real PowerShell SetThreadExecutionState helper
+==============================================================================
+warning: LF will be replaced by CRLF in README.md.
+The file will have its original line endings in your working directory
+╭────────────────────────────────────────────────────────────╮
+│ × gnhf stopped                                             │
+│   opencode ran for 2s before: max iterations reached (12)  │
+╰────────────────────────────────────────────────────────────╯
+
+  iterations      12 total      12 good      0 failed
+  tokens          120 in        60 out       
+  branch diff     12 commits    +12          -0
+  files           0 added       1 updated    0 deleted
+
+  notes           C:\Users\tfmcm\AppData\Local\Temp\gnhf-man-4hL3FH\.gnhf\runs\ship-it-bef426\notes.md
+  debug log       C:\Users\tfmcm\AppData\Local\Temp\gnhf-man-4hL3FH\.gnhf\runs\ship-it-bef426\gnhf.log
+
+  next steps      git log --oneline f4f0da768dd9..HEAD
+                  git diff --stat f4f0da768dd9..HEAD
+                  gh pr create
+
+  too much        git push no-mistakes:
+  to review?      https://github.com/kunchenguid/no-mistakes
+
+exit code: 0
+sleep events in .gnhf/runs/<id>/gnhf.log:
+  {"timestamp":"2026-08-20T19:54:46.382Z","pid":42900,"event":"sleep:active","command":"powershell.exe"}
+  {"timestamp":"2026-08-20T19:54:47.196Z","pid":42900,"event":"sleep:ready","command":"powershell.exe"}
+  {"timestamp":"2026-08-20T19:54:49.176Z","pid":42900,"event":"sleep:cleanup","command":"powershell.exe"}
+
+=> exit summary has no `sleep` line: gnhf held the machine awake for the whole run.
+
+==============================================================================
+SCENARIO 2  powershell.exe not on PATH - prevention never starts
+==============================================================================
+warning: LF will be replaced by CRLF in README.md.
+The file will have its original line endings in your working directory
+╭────────────────────────────────────────────────────────────╮
+│ × gnhf stopped                                             │
+│   opencode ran for 2s before: max iterations reached (12)  │
+╰────────────────────────────────────────────────────────────╯
+
+  iterations      12 total      12 good      0 failed
+  tokens          120 in        60 out       
+  branch diff     12 commits    +12          -0
+  files           0 added       1 updated    0 deleted
+
+  notes           C:\Users\tfmcm\AppData\Local\Temp\gnhf-man-XbEd6k\.gnhf\runs\ship-it-bef426\notes.md
+  debug log       C:\Users\tfmcm\AppData\Local\Temp\gnhf-man-XbEd6k\.gnhf\runs\ship-it-bef426\gnhf.log
+  sleep           prevention could not be started for this run
+
+  next steps      git log --oneline 40ebdfe20871..HEAD
+                  git diff --stat 40ebdfe20871..HEAD
+                  gh pr create
+
+  too much        git push no-mistakes:
+  to review?      https://github.com/kunchenguid/no-mistakes
+
+exit code: 0
+sleep events:
+  {"timestamp":"2026-08-20T19:54:49.818Z","pid":31044,"event":"sleep:unavailable","command":"powershell.exe"}
+
+==============================================================================
+SCENARIO 3  helper starts but never confirms it holds the execution state
+==============================================================================
+warning: LF will be replaced by CRLF in README.md.
+The file will have its original line endings in your working directory
+╭────────────────────────────────────────────────────────────╮
+│ × gnhf stopped                                             │
+│   opencode ran for 2s before: max iterations reached (12)  │
+╰────────────────────────────────────────────────────────────╯
+
+  iterations      12 total      12 good      0 failed
+  tokens          120 in        60 out       
+  branch diff     12 commits    +12          -0
+  files           0 added       1 updated    0 deleted
+
+  notes           C:\Users\tfmcm\AppData\Local\Temp\gnhf-man-MmJczt\.gnhf\runs\ship-it-bef426\notes.md
+  debug log       C:\Users\tfmcm\AppData\Local\Temp\gnhf-man-MmJczt\.gnhf\runs\ship-it-bef426\gnhf.log
+  sleep           prevention unavailable; this machine may have slept
+
+  next steps      git log --oneline dbe9d9b8897b..HEAD
+                  git diff --stat dbe9d9b8897b..HEAD
+                  gh pr create
+
+  too much        git push no-mistakes:
+  to review?      https://github.com/kunchenguid/no-mistakes
+
+exit code: 0
+sleep events:
+  {"timestamp":"2026-08-20T19:54:53.716Z","pid":38548,"event":"sleep:active","command":"powershell.exe"}
+  {"timestamp":"2026-08-20T19:54:53.872Z","pid":38548,"event":"sleep:unavailable","command":"powershell.exe","reason":"early-exit","exitCode":9,"stderr":"powershell.exe: bad option: -NoLogo\r\npowershell.exe: bad option: -NoProfile\r\npowershell.exe: bad option: -NonInteractive\r\npowershell.exe: bad option: -ExecutionPolicy"}
+  {"timestamp":"2026-08-20T19:54:56.492Z","pid":38548,"event":"sleep:cleanup","command":"powershell.exe"}
