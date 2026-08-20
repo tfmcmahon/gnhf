@@ -1,0 +1,35 @@
+warning: LF will be replaced by CRLF in README.md.
+The file will have its original line endings in your working directory
+### gnhf exit code: 0
+### gnhf permanent stdout summary (after the TUI alt screen exits) ###
+
+╭────────────────────────────────────────────────────────────╮
+│ × gnhf stopped                                             │
+│   opencode ran for 1s before: max iterations reached (3)   │
+╰────────────────────────────────────────────────────────────╯
+
+  iterations      3 total       3 good       0 failed
+  tokens          30 in         15 out       
+  branch diff     3 commits     +3           -0
+  files           0 added       1 updated    0 deleted
+
+  notes           C:\Users\tfmcm\AppData\Local\Temp\gnhf-sleepdemo-repo-0BInbP\.gnhf\runs\ship-it-bef426\notes.md
+  debug log       C:\Users\tfmcm\AppData\Local\Temp\gnhf-sleepdemo-repo-0BInbP\.gnhf\runs\ship-it-bef426\gnhf.log
+  sleep           prevention unavailable; this machine may have slept
+
+  next steps      git log --oneline 745491d4a90b..HEAD
+                  git diff --stat 745491d4a90b..HEAD
+                  gh pr create
+
+  too much        git push no-mistakes:
+  to review?      https://github.com/kunchenguid/no-mistakes
+
+### stderr ###
+
+  gnhf: Run log: C:\Users\tfmcm\AppData\Local\Temp\gnhf-sleepdemo-repo-0BInbP\.gnhf\runs\ship-it-bef426\gnhf.log
+
+
+### sleep-related gnhf.log events ###
+{"event":"sleep:active","command":"powershell.exe"}
+{"event":"sleep:unavailable","command":"powershell.exe","reason":"early-exit","exitCode":9,"stderr":"powershell.exe: bad option: -NoLogo\r\npowershell.exe: bad option: -NoProfile\r\npowershell.exe: bad option: -NonInteractive\r\npowershell.exe: bad option: -ExecutionPolicy"}
+{"event":"sleep:cleanup","command":"powershell.exe"}

@@ -1,0 +1,38 @@
+### sleep.windows.test.ts WITH the pre-fix flag literals (0x80000000) restored ###
+ RUN  v4.1.2 C:/Users/tfmcm/.no-mistakes/worktrees/5ec9f4844404/01M0FXJP99BW7V9QC3D8BM2BVP
+ ❯ src/core/sleep.windows.test.ts (2 tests | 2 failed) 1034ms
+     × applies SetThreadExecutionState and reports ready without an error 497ms
+     × confirms the real helper is holding the execution state 536ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/core/sleep.windows.test.ts > Windows sleep prevention helper > applies SetThreadExecutionState and reports ready without an error
+AssertionError: expected 'Cannot convert argument "flags", with…' to be '' // Object.is equality
+- Expected
++ Received
++ Cannot convert argument "flags", with value: "-2147483647", for "SetThreadExecutionState" to type "System.UInt32": "Cannot convert value "-2147483647" to type "System.UInt32". Error: "Value was either too large or too small for a UInt32.""
++
+ ❯ src/core/sleep.windows.test.ts:172:28
+    170|       // assertion below reports the actual PowerShell error.
+    171|       if (outcome === "exit") await closed;
+    172|       expect(state.stderr).toBe("");
+       |                            ^
+    173|       expect(outcome).toBe("ready");
+    174|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/core/sleep.windows.test.ts > Windows sleep prevention helper > confirms the real helper is holding the execution state
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ src/core/sleep.windows.test.ts:201:39
+    199|         // Confirmation is resolved off the startup path, so this awai…
+    200|         // real PowerShell handshake rather than a value gnhf assumed.
+    201|         await expect(result.confirmed).resolves.toBe(true);
+       |                                       ^
+
+### sleep.windows.test.ts on the fixed code ###
+ RUN  v4.1.2 C:/Users/tfmcm/.no-mistakes/worktrees/5ec9f4844404/01M0FXJP99BW7V9QC3D8BM2BVP
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  13:56:43
+   Duration  1.67s (transform 101ms, setup 0ms, import 208ms, tests 1.12s, environment 0ms)

@@ -1,0 +1,34 @@
+warning: LF will be replaced by CRLF in README.md.
+The file will have its original line endings in your working directory
+### gnhf exit code: 0
+### gnhf permanent stdout summary (after the TUI alt screen exits) ###
+
+╭────────────────────────────────────────────────────────────╮
+│ × gnhf stopped                                             │
+│   opencode ran for 4s before: max iterations reached (25)  │
+╰────────────────────────────────────────────────────────────╯
+
+  iterations      25 total      25 good      0 failed
+  tokens          250 in        125 out      
+  branch diff     25 commits    +25          -0
+  files           0 added       1 updated    0 deleted
+
+  notes           C:\Users\tfmcm\AppData\Local\Temp\gnhf-sleepdemo-repo-s6ThAn\.gnhf\runs\ship-it-bef426\notes.md
+  debug log       C:\Users\tfmcm\AppData\Local\Temp\gnhf-sleepdemo-repo-s6ThAn\.gnhf\runs\ship-it-bef426\gnhf.log
+
+  next steps      git log --oneline 390e50f8d102..HEAD
+                  git diff --stat 390e50f8d102..HEAD
+                  gh pr create
+
+  too much        git push no-mistakes:
+  to review?      https://github.com/kunchenguid/no-mistakes
+
+### stderr ###
+
+  gnhf: Run log: C:\Users\tfmcm\AppData\Local\Temp\gnhf-sleepdemo-repo-s6ThAn\.gnhf\runs\ship-it-bef426\gnhf.log
+
+
+### sleep-related gnhf.log events ###
+{"event":"sleep:active","command":"powershell.exe"}
+{"event":"sleep:ready","command":"powershell.exe"}
+{"event":"sleep:cleanup","command":"powershell.exe"}

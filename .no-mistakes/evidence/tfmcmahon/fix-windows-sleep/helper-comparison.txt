@@ -1,0 +1,24 @@
+platform: win32  node: v22.14.0
+powershell major version: 5.1.18362.1474
+
+=== BEFORE FIX  (0x80000000 untyped literal) ===
+outcome                       : silent-timeout
+helper still running          : true
+gnhf would report awake-held  : false
+helper stdout                 : ""
+helper stderr                 : Cannot convert argument "flags", with value: "-2147483647", for "SetThreadExecutionState" to type "System.UInt32": 
+"Cannot convert value "-2147483647" to type "System.UInt32". Error: "Value was either too large or too small for a 
+UInt32.""
+At line:11 char:1
++ [SleepBlock]::SetThreadExecutionState($ES_CONTINUOUS -bor $ES_SYSTEM_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodException
+    + FullyQualifiedErrorId : MethodArgumentConversionInvalidCastArgument
+
+=== AFTER FIX   ([uint32] decimal literals) ===
+outcome                       : ready
+helper still running          : true
+gnhf would report awake-held  : true
+helper stdout                 : "gnhf-sleep-ready"
+helper stderr                 : (none)
+
